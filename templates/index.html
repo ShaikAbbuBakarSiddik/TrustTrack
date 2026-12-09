@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrustTrack | GRC & AI Governance</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">T</div>
+      <span>TrustTrack</span>
+    </div>
+    <nav aria-label="Primary navigation">
+      <a class="nav-item active" href="#overview"><span class="nav-icon">▦</span> Overview</a>
+      <a class="nav-item" href="#evidence"><span class="nav-icon">▤</span> Evidence hub</a>
+      <a class="nav-item" href="#systems"><span class="nav-icon">◇</span> AI systems</a>
+      <a class="nav-item" href="#controls"><span class="nav-icon">✓</span> Controls</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="avatar">AK</div>
+      <div>
+        <strong>Avery Kim</strong>
+        <small>GRC Analyst</small>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">GRC & AI Governance</p>
+        <h1>Evidence Hub</h1>
+      </div>
+      <button class="primary-button" id="openModal">+ Add evidence</button>
+    </header>
+
+    <section class="metrics" id="overview" aria-label="Evidence summary">
+      <article class="metric-card">
+        <div class="metric-icon indigo">▤</div>
+        <div>
+          <p>Total evidence</p>
+          <strong id="totalCount">0</strong>
+        </div>
+        <span class="trend positive">All records</span>
+      </article>
+      <article class="metric-card">
+        <div class="metric-icon green">✓</div>
+        <div>
+          <p>Approved</p>
+          <strong id="approvedCount">0</strong>
+        </div>
+        <span class="trend">Verified</span>
+      </article>
+      <article class="metric-card">
+        <div class="metric-icon amber">◷</div>
+        <div>
+          <p>Needs review</p>
+          <strong id="reviewCount">0</strong>
+        </div>
+        <span class="trend warning">Action needed</span>
+      </article>
+      <article class="metric-card">
+        <div class="metric-icon red">!</div>
+        <div>
+          <p>High-risk items</p>
+          <strong id="riskCount">0</strong>
+        </div>
+        <span class="trend danger">Monitor</span>
+      </article>
+    </section>
+
+    <section class="table-section" id="evidence">
+      <div class="toolbar">
+        <div>
+          <h2>Evidence records</h2>
+          <p>Centralized compliance artifacts and control evidence</p>
+        </div>
+        <div class="filters">
+          <label class="search-box">
+            <span>⌕</span>
+            <input id="searchInput" type="search" placeholder="Search evidence..." aria-label="Search evidence">
+          </label>
+          <select id="statusFilter" aria-label="Filter by status">
+            <option value="">All statuses</option>
+            <option value="Approved">Approved</option>
+            <option value="Needs review">Needs review</option>
+            <option value="In progress">In progress</option>
+          </select>
+        </div>
+      </div>
+      <p class="app-error" id="appError" role="alert" hidden></p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Evidence</th>
+              <th>AI system</th>
+              <th>Framework</th>
+              <th>Owner</th>
+              <th>Status</th>
+              <th>Risk</th>
+              <th>Date</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="evidenceTable"></tbody>
+        </table>
+        <div class="empty-state" id="emptyState" hidden>
+          <div>▤</div>
+          <h3>No evidence found</h3>
+          <p>Try changing your filters or add a new record.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Evidence record</p>
+          <h2 id="modalTitle">Add new evidence</h2>
+        </div>
+        <button class="close-button" id="closeModal" aria-label="Close">×</button>
+      </div>
+      <form id="evidenceForm">
+        <div class="form-grid">
+          <label class="full">Evidence title<input name="title" required placeholder="e.g. Model risk assessment"></label>
+          <label>AI system<input name="ai_system" required placeholder="e.g. Customer Copilot"></label>
+          <label>Framework<select name="framework" required><option value="">Select framework</option><option>EU AI Act</option><option>NIST AI RMF</option><option>ISO 27001</option><option>SOC 2</option><option>Internal policy</option></select></label>
+          <label>Control / requirement<input name="control" required placeholder="e.g. Article 15 - Accuracy"></label>
+          <label>Owner<input name="owner" required placeholder="Owner name"></label>
+          <label>Status<select name="status" required><option value="">Select status</option><option>Approved</option><option>Needs review</option><option>In progress</option></select></label>
+          <label>Risk level<select name="risk" required><option value="">Select risk</option><option>Low</option><option>Medium</option><option>High</option></select></label>
+          <label>Evidence date<input name="evidence_date" type="date" required></label>
+          <label>Artifact URL<input name="artifact_url" type="url" placeholder="https://..."></label>
+          <label class="full">Notes<textarea name="notes" rows="3" placeholder="Relevant context or review notes"></textarea></label>
+        </div>
+        <p class="form-error" id="formError" hidden></p>
+        <div class="modal-actions">
+          <button type="button" class="secondary-button" id="cancelModal">Cancel</button>
+          <button type="submit" class="primary-button">Save evidence</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
